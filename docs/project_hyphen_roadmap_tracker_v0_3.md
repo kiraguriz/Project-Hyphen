@@ -30,14 +30,7 @@ release-critical ledger in section 14 records four non-inheriting layers:
 | Runtime | The behavior was observed on the named UI/device/OS/network required by the claim. |
 | Release | The exact signed/distributed build passed its release gate or cohort. |
 
-The layer markers use `[x]`, `[~]`, `[?]`, `[ ]`, and `[-]` (not applicable).
-A later layer never upgrades an earlier one, local tests never imply device
-proof, and a release layer cannot pass while any applicable earlier layer is
-open. `scripts/check_roadmap_tracker.py` validates these rules and the task
-counts used by section 14. It also pins the v0.3 inventory to 98 task IDs and
-11 release-critical journeys, including each journey's exact task mapping, so
-adding/removing/reassigning either requires an explicit validator and
-regression-test update rather than a silent table edit.
+The evidence markers are `[x]`, `[~]`, `[?]`, `[ ]`, and `[-]` (not applicable). See `scripts/check_roadmap_tracker.py` for valid layer combinations and task mappings.
 
 ### Priority legend
 
@@ -72,8 +65,7 @@ When this file is used by an agent, the agent should always:
 3. Implement the smallest coherent slice.
 4. Run the narrowest relevant tests first, then broader checks.
 5. Update this file.
-6. Commit with a concise message if tests pass.
-7. Stop or mark `[?]` if blocked by missing credentials, signing accounts, physical devices, or policy access.
+6. Stop or mark `[?]` if blocked by missing credentials, signing accounts, physical devices, or policy access.
 
 ---
 
@@ -368,18 +360,16 @@ Repository-safe evidence note:
 
 ## 13. Claude Code `/loop` prompt
 
-Use this prompt inside Claude Code from the repository root after this file is placed at `docs/project_hyphen_roadmap_tracker_v0_3.md`.
+From the repository root, use the operating rule above. Favor platform-risk work before UI polish. Stop when all remaining P0/P1 tasks are done or blocked. Commit or push only when explicitly requested.
 
 ```text
-/loop 10m Read docs/project_hyphen_roadmap_tracker_v0_3.md and CLAUDE.md. Continue implementing Project Hyphen by selecting the next unchecked P0 task with no unmet dependency; if no P0 task is available, select the next unchecked P1 task. Implement the smallest coherent slice only. Do not expand v1 scope beyond the roadmap. Prefer platform-risk burn-down before UI polish. For every task: inspect current code first, make minimal edits, add or update tests where practical, run the relevant checks, update the roadmap row status and notes, add or update ADR/protocol docs when behavior changes, and create a git commit if tests pass. If blocked by missing credentials, physical devices, signing accounts, Play/F-Droid access, or unavailable OS versions, mark the task `[?]` with the exact blocker and move to the next unblocked task. Never introduce cloud relay, telemetry by default, SMS/Call Log permissions, Accessibility hacks, copied GPL code, secrets, or destructive commands. Stop when all P0/P1 tasks are done or when every remaining P0/P1 task is blocked.
+/loop 10m Continue the next unblocked task under the roadmap operating rule and root instructions.
 ```
 
-### Optional headless one-shot command
-
-For a single non-interactive pass instead of a scheduled loop:
+For a single pass:
 
 ```bash
-claude -p "Read docs/project_hyphen_roadmap_tracker_v0_3.md and CLAUDE.md. Implement the next unchecked unblocked P0 task, or P1 if no P0 is available. Run relevant tests, update roadmap/docs, and commit if green. Do not expand v1 scope."
+claude -p "Follow the operating rule in docs/project_hyphen_roadmap_tracker_v0_3.md for one unblocked task."
 ```
 
 ---

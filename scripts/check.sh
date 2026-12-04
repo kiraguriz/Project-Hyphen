@@ -6,6 +6,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 fail=0
+if ! cmp -s AGENTS.md CLAUDE.md; then
+  echo "AGENTS.md and CLAUDE.md differ" >&2
+  fail=1
+fi
 strict=0
 
 for arg in "$@"; do
@@ -69,7 +73,7 @@ fi
 # --- [4/6] android ----------------------------------------------------------
 echo "[4/6] android unit tests"
 if [ -x apps/android/gradlew ]; then
-  (cd apps/android && ./gradlew --quiet test) || fail=1
+  (cd apps/android && ./gradlew --quiet test assembleDebug) || fail=1
 else
   skip_check "no Gradle project yet (pending HYP-M1-001)"
 fi
